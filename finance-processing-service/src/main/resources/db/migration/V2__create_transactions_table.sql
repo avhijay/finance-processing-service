@@ -1,0 +1,13 @@
+CREATE TABLE transactions (
+
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+amount DECIMAL(15,2) NOT NULL CHECK (amount>0),
+type VARCHAR(50) NOT NULL,
+category VARCHAR(100) NOT NULL,
+date DATE NOT NULL,
+notes VARCHAR(500) ,
+created_by BIGINT NOT NULL,
+created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CONSTRAINT fk_transaction_creator FOREIGN KEY(created_by) REFERENCES users(id)
+
+);
