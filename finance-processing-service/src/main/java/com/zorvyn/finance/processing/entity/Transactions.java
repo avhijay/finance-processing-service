@@ -1,5 +1,7 @@
 package com.zorvyn.finance.processing.entity;
 
+import com.zorvyn.finance.processing.enums.Category;
+import com.zorvyn.finance.processing.enums.TransactionType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,11 +27,15 @@ public class Transactions {
     @Column(name = "amount" , nullable = false ,precision = 15 , scale = 2)
     private BigDecimal amount;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "type" , nullable = false , length = 50)
-    private String type;
+    private TransactionType type;
+
+
+    @Enumerated(EnumType.STRING)
 
     @Column(name = "category" , nullable = false , length = 100)
-    private String category;
+    private Category category;
 
     @Column (name = "date" , nullable = false)
      private LocalDate date;
