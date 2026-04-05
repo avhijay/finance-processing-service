@@ -18,10 +18,8 @@ public record RegisterRequest(
 
         @NotBlank
         @Size(min = 6 ,message = "Minimum 6 characters required")
-        String password,
+        String password
 
-        @NotNull
 
-        Role role
 ) {
 }

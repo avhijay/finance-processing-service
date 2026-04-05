@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -52,7 +53,22 @@ public class GlobalExceptionHandler {
 
 
     }
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse>badCredentialsException(BadCredentialsException e , HttpServletRequest request){
+        log.warn("Bad Credentials {}",e.getMessage());
+        ErrorResponse errorResponse = helper("Invalid Email or password ",HttpStatus.UNAUTHORIZED.value(),   request.getRequestURI());
+        return new ResponseEntity<>(errorResponse,HttpStatus.UNAUTHORIZED);
+    }
 
+
+
+
+    @ExceptionHandler(TransactionNotFound.class)
+    public ResponseEntity<ErrorResponse>TransactionException(TransactionNotFound e , HttpServletRequest request){
+        log.warn("Transaction not found  {}",e.getMessage());
+        ErrorResponse errorResponse = helper("Transaction not found  ",HttpStatus.NOT_FOUND.value(),   request.getRequestURI());
+        return new ResponseEntity<>(errorResponse,HttpStatus.NOT_FOUND);
+    }
 
     private ErrorResponse helper(String message , int status , String path ) {
         ErrorResponse response = new ErrorResponse();

@@ -6,6 +6,7 @@ target/
 src/main/resources/application-local.properties
 .idea/
 
+
 ### STS ###
 .apt_generated
 .classpath
