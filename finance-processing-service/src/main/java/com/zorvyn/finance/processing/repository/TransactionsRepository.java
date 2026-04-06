@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public interface TransactionsRepository extends JpaRepository<Transactions , Lon
     List<Transactions>findByTypeAndCategory(Transactions type , Category category);
 
 
-
+//for Getting transactions by filters
     @Query("SELECT t FROM Transactions t "+
             "WHERE (:type IS NULL OR t.type = :type) "+
             "AND (:category IS NULL OR t.category = :category) "+
@@ -35,9 +36,18 @@ public interface TransactionsRepository extends JpaRepository<Transactions , Lon
             @Param("from")LocalDate from ,
             @Param("to")LocalDate to);
 
+//for calculating the transactions of a particular type
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transactions t WHERE t.type = :type")
+    BigDecimal sumByType(@Param("type") TransactionType type);
+
+
+    List<Transactions>findTop5ByOrderByCreatedAtDesc();
 
 
 
 
+
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transactions t WHERE t.category = :category")
+    BigDecimal sumByCategory(@Param("category") Category category);
 
 }

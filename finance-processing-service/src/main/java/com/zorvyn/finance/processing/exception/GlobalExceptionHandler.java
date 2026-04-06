@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AppException.class)
     public ResponseEntity<ErrorResponse>appException(AppException e , HttpServletRequest request){
         log.warn("An app exception occurred -{}",e.getMessage());
-         ErrorResponse response = helper("Internal exception occurred", e.getHttpStatus().value(),request.getRequestURI());
+         ErrorResponse response = helper(e.getMessage(), e.getHttpStatus().value(),request.getRequestURI());
          return new ResponseEntity<>(response,e.getHttpStatus());
 
     }

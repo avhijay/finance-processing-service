@@ -54,7 +54,7 @@ public class AuthService {
        log.info("New user registered -{}", user.getEmail());
        return new UserResponse(user.getId(), user.getName(), user.getEmail(),
                user.getRole(),user.getStatus(),
-               user.getCreatedAt().atZone(ZoneId.systemDefault()).toLocalDateTime());
+               user.getCreatedAt());
     }
 
 

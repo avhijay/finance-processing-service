@@ -75,7 +75,7 @@ public class UserServiceImpl implements UserService{
 
     private UserResponse userToResponse(Users users){
         return new UserResponse(users.getId(), users.getName(), users.getEmail(),
-                users.getRole(),users.getStatus(),users.getCreatedAt().atZone(ZoneId.systemDefault()).toLocalDateTime());
+                users.getRole(),users.getStatus(),users.getCreatedAt());
     }
 
 }

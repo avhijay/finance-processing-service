@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -40,12 +41,12 @@ public class Users {
     private Status status;
 
     @Column(name = "created_at",nullable = false)
-    private Instant createdAt;
+    private LocalDateTime createdAt;
 
 
     @PrePersist
     void onCreate(){
-        createdAt=Instant.now();
+        createdAt=LocalDateTime.now();
     }
 
 
