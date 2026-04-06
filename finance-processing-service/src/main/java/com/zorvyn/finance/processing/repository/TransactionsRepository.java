@@ -4,6 +4,7 @@ import com.zorvyn.finance.processing.entity.Transactions;
 import com.zorvyn.finance.processing.entity.Users;
 import com.zorvyn.finance.processing.enums.Category;
 import com.zorvyn.finance.processing.enums.TransactionType;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -34,7 +35,7 @@ public interface TransactionsRepository extends JpaRepository<Transactions , Lon
             @Param("type") TransactionType type,
             @Param("category") Category category,
             @Param("from")LocalDate from ,
-            @Param("to")LocalDate to);
+            @Param("to")LocalDate to , Pageable pageable);
 
 //for calculating the transactions of a particular type
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transactions t WHERE t.type = :type")

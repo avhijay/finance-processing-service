@@ -44,10 +44,14 @@ public class TransactionController {
     public ResponseEntity<List<TransactionResponse>>getAllTransactions(@RequestParam(required = false)TransactionType type,
                                                                        @RequestParam(required = false)Category category,
                                                                        @RequestParam(required = false)LocalDate from,
-                                                                       @RequestParam(required = false) LocalDate to){
+                                                                       @RequestParam(required = false) LocalDate to , @RequestParam(defaultValue = "0")
+                                                                           int page , @RequestParam(defaultValue = "10")int size
+
+
+    ){
 
         log.info("Request get all transactions | controller  : received");
-        List<TransactionResponse>responses = transactionService.getAllTransaction(type,category,from,to);
+        List<TransactionResponse>responses = transactionService.getAllTransaction(type,category,from,to , page , size);
 
         return ResponseEntity.ok(responses);
 

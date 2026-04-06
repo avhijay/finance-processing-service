@@ -12,6 +12,9 @@ import com.zorvyn.finance.processing.repository.TransactionsRepository;
 import com.zorvyn.finance.processing.repository.UsersRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.querydsl.QPageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -59,11 +62,12 @@ public class TransactionServiceImpl implements TransactionService{
     }
 
     @Override
-    public List<TransactionResponse> getAllTransaction(TransactionType type, Category category, LocalDate from, LocalDate to) {
+    public List<TransactionResponse> getAllTransaction(TransactionType type, Category category, LocalDate from, LocalDate to , int page , int size ) {
 
+        Pageable pageable = PageRequest.of(page, size );
         log.info("Fetching all transactions with the filter  ");
 
-        return transactionsRepository.findWithFilters(type,category,from,to).stream().map(this::mapToTransactionResponse).toList();
+        return transactionsRepository.findWithFilters(type,category,from,to,pageable).stream().map(this::mapToTransactionResponse).toList();
 
     }
 

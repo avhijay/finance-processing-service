@@ -14,7 +14,7 @@ public interface TransactionService {
 public TransactionResponse createTransaction (TransactionRequest request);
 
 public List<TransactionResponse> getAllTransaction(TransactionType type ,
-                                                   Category category , LocalDate from , LocalDate to );
+                                                   Category category , LocalDate from , LocalDate to , int page , int size  );
 
 public TransactionResponse getTransactionById(Long id );
 
